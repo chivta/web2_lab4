@@ -3,6 +3,7 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 COPY main.go ./
+COPY proto/ ./proto/
 RUN go build -o webapp .
 
 FROM alpine:latest
